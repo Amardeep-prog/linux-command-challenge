@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Command Challenge — linux.apisecurityguide.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-glyph">&gt;_</span>
+    <div class="brand-text">
+      <span class="brand-title">LINUX<span class="accent">COMMAND</span>CHALLENGE</span>
+      <span class="brand-sub">linux.apisecurityguide.com &middot; live terminal trainer</span>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score-value">0</span></div>
+    <div class="stat"><span class="stat-label">Streak</span><span class="stat-value" id="streak-value">0</span></div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn-outline" id="btn-daily">📅 Daily Challenge</button>
+    <button class="btn-outline" id="btn-interview">🎤 Interview Prep</button>
+    <button class="btn-outline" id="btn-certs">🏅 Certificates</button>
+    <button class="btn-ghost" id="btn-reset">Reset</button>
+  </div>
+</header>
+
+<nav class="level-tabs" id="level-tabs"></nav>
+
+<main class="layout">
+
+  <section class="panel challenge-panel">
+    <div class="panel-head">
+      <span id="category-badge" class="badge">—</span>
+      <span id="difficulty-stars" class="stars">☆☆☆☆☆</span>
+    </div>
+    <p id="prompt-text" class="prompt-text">Loading challenge…</p>
+    <div id="hint-box" class="hint-box"></div>
+    <div id="feedback-banner" class="feedback-banner"></div>
+    <div class="challenge-actions">
+      <button class="btn-outline" id="btn-hint">💡 Hint (−3 pts)</button>
+      <button class="btn-outline" id="btn-skip">⏭ Skip</button>
+      <button class="btn-primary" id="btn-next">Next Challenge →</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-bar-fill" id="progress-bar-fill"></div></div>
+      <span id="progress-text" class="progress-text">0 / 0 solved</span>
+    </div>
+    <div class="tips">
+      <strong>Terminal tips:</strong> Tab autocompletes commands &amp; filenames · ↑ recalls your last command ·
+      pipes like <code>ps aux | grep nginx</code> work · this is a simulated Kali-style box, so it's always safe to experiment.
+    </div>
+  </section>
+
+  <section class="panel terminal-panel">
+    <div class="term-titlebar">
+      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      <span class="term-title">analyst@kali: ~</span>
+    </div>
+    <div class="term-body" id="term-output"></div>
+    <div class="term-inputline">
+      <span class="term-prompt">analyst@kali:<span id="term-cwd">~</span>$</span>
+      <input type="text" id="term-input" autocomplete="off" spellcheck="false" autofocus />
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>Built for <strong>apisecurityguide.com</strong> · Levels: Linux Basics · SOC · Cloud · DevOps · Security · Advanced · 1000+ unique command challenges</span>
+</footer>
+
+<!-- Daily Challenge Modal -->
+<div class="modal-overlay" id="modal-daily">
+  <div class="modal">
+    <div class="modal-header"><h2>📅 Daily Challenge</h2><button class="modal-close">✕</button></div>
+    <p id="daily-progress" class="modal-sub">Challenge 1 of 5</p>
+    <p class="modal-hint">Solve today's 5 challenges in this same terminal below — come back tomorrow to keep your streak alive.</p>
+  </div>
+</div>
+
+<!-- Interview Prep Modal -->
+<div class="modal-overlay" id="modal-interview">
+  <div class="modal modal-wide">
+    <div class="modal-header"><h2>🎤 Interview Prep — Linux &amp; SOC Concepts</h2><button class="modal-close">✕</button></div>
+    <p class="modal-sub">Tap a question to reveal a model answer.</p>
+    <div id="interview-list" class="interview-list"></div>
+  </div>
+</div>
+
+<!-- Certificates Modal -->
+<div class="modal-overlay" id="modal-certs">
+  <div class="modal">
+    <div class="modal-header"><h2>🏅 Certificates</h2><button class="modal-close">✕</button></div>
+    <p class="modal-sub">Solve enough unique challenges in a track to unlock its certificate.</p>
+    <div id="cert-list" class="cert-list"></div>
+  </div>
+</div>
+
+<script src="js/filesystem.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
